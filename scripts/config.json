@@ -1,0 +1,34 @@
+{
+  "_comment": "Watchdog configuration — edit this file to match your setup",
+
+  "discord_webhook": "",
+  "discord_user_id": "",
+
+  "workspace": "",
+
+  "browser_profiles": ["openclaw"],
+
+  "system_cron_jobs": [
+    {
+      "label": "Example Scanner (5min)",
+      "log_path": "/path/to/scanner.log",
+      "max_stale_seconds": 900,
+      "crontab_line": "*/5 * * * * /usr/bin/python3 /path/to/scanner.py --once >> /path/to/scanner.log 2>&1"
+    }
+  ],
+
+  "openclaw_cron_names": [
+    "example-cron-1",
+    "example-cron-2"
+  ],
+
+  "fast_prompts": {
+    "_comment": "Optional: lean replacement prompts for cron jobs that keep timing out. Key = cron name, value = fast prompt text.",
+    "example-cron-1": "Quick version of the task. Keep it fast. Max 10 min."
+  },
+
+  "max_consecutive_errors": 3,
+  "max_timeout_seconds": 1800,
+  "nuclear_threshold": 3,
+  "nuclear_cooldown_seconds": 1800
+}
